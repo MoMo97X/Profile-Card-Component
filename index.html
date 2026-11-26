@@ -1,136 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <!-- displays site properly based on user's device -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-  <!-- favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  <title>Frontend Mentor | Profile card component</title>
-  <!-- google font Kumbh-sans-->
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap" rel="stylesheet">
-  <!-- tailwind css CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  
-  <style>
+  <head>
+    <meta charset="UTF-8" />
+    <!-- displays site properly based on user's device -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Profile card component</title>
+    <!-- google font Kumbh-sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap"
+      rel="stylesheet"
+    />
+    <!-- tailwind css CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
 
-    :root{
-      /* ### Primary ### */
+    <style>
+      :root {
+        /* ### Primary ### */
         --Blue600: hsl(185, 75%, 39%);
         --Navy950: hsl(229, 23%, 23%);
         --Gray500: hsl(227, 10%, 46%);
-        --att-cl:  hsl(228, 45%, 44%);
+        --att-cl: hsl(228, 45%, 44%);
 
-      /* ### Neutral ### */
-      --Gray100: hsl(225, 10%, 92%);
-      --White: #FFFFFF;
+        /* ### Neutral ### */
+        --Gray100: hsl(225, 10%, 92%);
+        --White: #ffffff;
 
-      /* ### breakpoints ### */
-      --mx-h: 50rem;
-      /* sm */
-      --s-t: -80%;
-      --s-r: -70%;
-      --s-b: -40%;
-      --s-l: -70%;
-      /* md > lg */
-      --md-t: -75%;
-      --md-r: -15%;
-      --md-b: -45%;
-      --md-l: -15%;
-    }
-
-    img{
-      max-width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
-
-    html{
-      overflow: hidden;
-    }
-
-    body::before,
-    body::after{
-      max-height: var(--mx-h);
-      max-width: var(--mx-h);
-      border-radius: 50%;
-      position: absolute;
-      opacity: 0.5;
-      z-index: 0;
-      rotate: 45deg;
-    }
-
-    body::before{
-      content: url(images/bg-pattern-top.svg);
-      top: var(--s-t);
-      left: var(--s-l);
-    }
-
-    body:after{
-      content: url(images/bg-pattern-bottom.svg);
-      bottom: var(--s-b);
-      right: var(--s-r);
-    }
-
-    @media (min-width: 48rem) {
-      body::before{
-      top: var(--md-t);
-      left: var(--md-l);
-    }
-
-    body:after{
-      bottom: var(--md-b);
-      right: var(--md-r);
-    }
-    }
-
-
-    .attribution {
-      font-size: min(0.6875rem,0.8rem);
-      text-align: center; 
+        /* ### breakpoints ### */
+        --mx-h: 50rem;
+        /* sm */
+        --s-t: -80%;
+        --s-r: -70%;
+        --s-b: -40%;
+        --s-l: -70%;
+        /* md > lg */
+        --md-t: -75%;
+        --md-r: -15%;
+        --md-b: -45%;
+        --md-l: -15%;
       }
 
-    .attribution a {
-      color: var(--att-cl);
-    }
-  </style>
+      img {
+        max-width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
 
-</head>
-<body class="h-screen px-6 flex justify-center items-center flex-col bg-[var(--Blue600)] overflow-hidden">
+      html {
+        overflow: hidden;
+      }
 
-  <!-- main content -->
-  <main class="card w-full max-w-[350px] flex flex-col rounded-xl overflow-hidden relative z-1">
-    <section class="card-header p-16 bg-[url('images/bg-pattern-card.svg')] relative">
-      <img class="w-28 h-28 rounded-full border-6 border-[var(--White)] absolute top-[50%] left-[50%] translate-x-[-50%] translate-y[-50%]" src="images/image-victor.jpg" alt="Victor Crest">
-    </section>
-    <section class="card-body bg-[#fff]">
-      <h1 class="text-2xl mt-16 text-center font-bold">Victor Crest <span class="ml-2 font-[400] text-[var(--Gray500)]">26</span></h1>
-      <p class="text-center mb-6 mt-[10px] text-xl tracking-[1.5px] text-[var(--Gray500)] ">London</p>
-      <hr class="text-[var(--Gray100)]">
-      <div class="card-body-info text-center px-6 py-5 flex justify-around items-center">
-        <div>
-          <span class="text-2xl font-bold mb-1 block">80K</span>
-          <p class="text-sm font-thin text-[var(--Gray500)] tracking-wide ">Followers</p>
-        </div>
-        <div>
-          <span class="text-2xl font-bold mb-1 block">803K</span>
-          <p class="text-sm font-thin text-[var(--Gray-500)] tracking-wide ">Likes</p>
-        </div>
-        <div>
-          <span class="text-2xl font-bold mb-1 block">1.4K</span>
-          <p class="text-sm font-thin text-[var(--Gray-500)] tracking-wide ">Photos</p>
-        </div>
-      </div>
-    </section>
-  </main>
+      body::before,
+      body::after {
+        max-height: var(--mx-h);
+        max-width: var(--mx-h);
+        border-radius: 50%;
+        position: absolute;
+        opacity: 0.5;
+        z-index: 0;
+        rotate: 45deg;
+      }
 
-  <!-- footer -->
-  <footer class="attribution hidden">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+      body::before {
+        content: url(images/bg-pattern-top.svg);
+        top: var(--s-t);
+        left: var(--s-l);
+      }
+
+      body:after {
+        content: url(images/bg-pattern-bottom.svg);
+        bottom: var(--s-b);
+        right: var(--s-r);
+      }
+
+      @media (min-width: 48rem) {
+        body::before {
+          top: var(--md-t);
+          left: var(--md-l);
+        }
+
+        body:after {
+          bottom: var(--md-b);
+          right: var(--md-r);
+        }
+      }
+
+      .attribution {
+        font-size: min(0.6875rem, 0.8rem);
+        text-align: center;
+      }
+
+      .attribution a {
+        color: var(--att-cl);
+      }
+    </style>
+  </head>
+  <body
+    class="h-screen px-6 flex justify-center items-center flex-col bg-[var(--Blue600)] overflow-hidden"
+  >
+    <!-- main content -->
+    <main
+      class="card w-full max-w-[350px] flex flex-col rounded-xl overflow-hidden relative z-1"
+    >
+      <section
+        class="card-header p-16 bg-[url('images/bg-pattern-card.svg')] relative"
+      >
+        <img
+          class="w-24 rounded-full border-4 border-[var(--White)] absolute top-[60%] left-[50%] translate-x-[-50%] translate-y[-60%]"
+          src="images/image-victor.jpg"
+          alt="Victor Crest"
+        />
+      </section>
+      <section class="card-body bg-[#fff]">
+        <h1 class="text-lg mt-14 text-center font-bold">
+          Victor Crest
+          <span class="ml-1 font-[400] text-[var(--Gray500)] text-lg">26</span>
+        </h1>
+        <p
+          class="text-center mb-6 mt-[8px] text-sm tracking-[1.5px] text-[var(--Gray500)]"
+        >
+          London
+        </p>
+        <hr class="text-[var(--Gray100)]" />
+        <div
+          class="card-body-info text-center px-6 py-5 flex justify-around items-center"
+        >
+          <div>
+            <span class="text-1xl font-bold mb-1 block">80K</span>
+            <p class="text-xs font-thin text-[var(--Gray500)] tracking-wide">
+              Followers
+            </p>
+          </div>
+          <div>
+            <span class="text-1xl font-bold mb-1 block">803K</span>
+            <p class="text-xs font-thin text-[var(--Gray-500)] tracking-wide">
+              Likes
+            </p>
+          </div>
+          <div>
+            <span class="text-1xl font-bold mb-1 block">1.4K</span>
+            <p class="text-xs font-thin text-[var(--Gray-500)] tracking-wide">
+              Photos
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="attribution hidden">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Your Name Here</a>.
+    </footer>
+  </body>
 </html>
